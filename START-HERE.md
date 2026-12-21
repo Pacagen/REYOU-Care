@@ -22,4 +22,6 @@ The first-install script refuses existing deployments. It builds the image, inst
 
 **Rollback** — Run `sudo systemctl disable --now reyou-care`. Preserve the disk. Remove any pilot-only routing. If the webhook was subsequently activated, pause it first.
 
+**Continuous deployment** — After the first installation, pushes to main are tested and deployed automatically through GitHub Actions and SSM. See DEPLOY.md for the one-time AWS setup.
+
 **Next gate** — Coordinate a controlled inbox excluded from native AI with support before live dry-run. Follow README.md. Review requires separate approval. The service never sends customer replies or modifies orders. The queue is external to protect human drafts.

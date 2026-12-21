@@ -1,0 +1,17 @@
+# Drops container traffic to the EC2 instance metadata endpoint (defence in depth with IMDS hop limit 1).
+# Host processes are unaffected: DOCKER-USER only sees traffic forwarded from containers.
+# Install: install -m 0644 deploy/reyou-care-imds-block.service /etc/systemd/system/ && systemctl enable --now reyou-care-imds-block
+[Unit]
+Description=Block containers from EC2 instance metadata (RE:YOU Care)
+Requires=docker.service
+After=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'iptables -C DOCKER-USER -d 169.254.169.254/32 -j DROP 2>/dev/null || iptables -I DOCKER-USER -d 169.254.169.254/32 -j DROP'
+ExecStop=/bin/sh -c 'iptables -D DOCKER-USER -d 169.254.169.254/32 -j DROP 2>/dev/null || true'
+
+[Install]
+WantedBy=docker.service
