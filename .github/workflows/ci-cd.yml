@@ -1,0 +1,108 @@
+name: ci-cd
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - run: node smoke.mjs
+      - name: Docker build (reruns checks inside the image)
+        run: docker build -t reyou-care:ci .
+
+  deploy:
+    needs: test
+    # Auto-deploy pushes to main. Skipped until the AWS setup in DEPLOY.md sets the repo variables.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: deploy-ec2
+      cancel-in-progress: false
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      DEPLOY_BUCKET: ${{ vars.DEPLOY_BUCKET }}
+      INSTANCE_ID: ${{ vars.INSTANCE_ID }}
+      SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check deploy variables
+        run: |
+          for v in AWS_REGION DEPLOY_BUCKET INSTANCE_ID; do
+            [ -n "${!v}" ] || { echo "::error::Repository variable $v is not set (see DEPLOY.md)"; exit 1; }
+          done
+
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: reyou-care-deploy-${{ github.run_id }}
+
+      - name: Upload release bundle
+        id: bundle
+        run: |
+          tarball="$RUNNER_TEMP/release.tar.gz"
+          git archive --format=tar.gz -o "$tarball" "$SHA"
+          hash=$(sha256sum "$tarball" | cut -d' ' -f1)
+          src="s3://$DEPLOY_BUCKET/reyou-care/$SHA.tar.gz"
+          aws s3 cp "$tarball" "$src" --only-show-errors
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+          echo "src=$src" >> "$GITHUB_OUTPUT"
+          echo "Uploaded $src (sha256 $hash)"
+
+      - name: Upgrade instance via SSM
+        env:
+          HASH: ${{ steps.bundle.outputs.hash }}
+          SRC: ${{ steps.bundle.outputs.src }}
+        run: |
+          remote="$RUNNER_TEMP/remote.sh"
+          { printf 'SHA=%q\nHASH=%q\nSRC=%q\nREGION=%q\n' "$SHA" "$HASH" "$SRC" "$AWS_REGION"
+            cat deploy/fetch-and-upgrade.sh; } > "$remote"
+          jq -n --rawfile s "$remote" '{commands: [$s], executionTimeout: ["1200"]}' > "$RUNNER_TEMP/params.json"
+
+          cmd_id=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript \
+            --comment "reyou-care deploy ${SHA:0:12}" \
+            --timeout-seconds 600 \
+            --parameters "file://$RUNNER_TEMP/params.json" \
+            --query Command.CommandId --output text)
+          echo "SSM command $cmd_id"
+
+          status=Pending
+          for _ in $(seq 1 130); do
+            sleep 10
+            status=$(aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" \
+              --query Status --output text 2>/dev/null || echo Pending)
+            case "$status" in Pending|InProgress|Delayed) ;; *) break ;; esac
+          done
+
+          echo "::group::Instance output"
+          aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" \
+            --query StandardOutputContent --output text || true
+          echo "::endgroup::"
+          echo "::group::Instance errors"
+          aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$INSTANCE_ID" \
+            --query StandardErrorContent --output text || true
+          echo "::endgroup::"
+
+          echo "Final status: $status"
+          [ "$status" = Success ] || { echo "::error::Deploy failed with status $status"; exit 1; }
