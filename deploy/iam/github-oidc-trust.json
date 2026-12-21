@@ -10,7 +10,7 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:Pacagen/REYOU-Care:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": "repo:Pacagen@205528158/REYOU-Care@1506170378:ref:refs/heads/main"
         }
       }
     }
