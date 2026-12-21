@@ -1,0 +1,18 @@
+[Unit]
+Description=RE:YOU Care review pilot
+Requires=docker.service
+RequiresMountsFor=/srv/reyou-care
+ConditionPathIsMountPoint=/srv/reyou-care
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/reyou-care/pilot.conf
+ExecStart=/usr/bin/python3 /opt/reyou-care/aws-start.py
+ExecStop=/usr/bin/docker stop -t 20 reyou-care
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

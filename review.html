@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>RE:YOU · Care review</title>
+  <style>
+    body {
+      background: #f7f5ef;
+      color: #173934;
+      font: 16px/1.6 system-ui;
+      margin: 5% auto;
+      max-width: 950px;
+      padding: 0 20px;
+    }
+    h1 {
+      font: 40px Georgia;
+    }
+    button,
+    input,
+    textarea {
+      font: inherit;
+      padding: 10px 14px;
+      border: 1px solid #9baea3;
+      border-radius: 6px;
+    }
+    button {
+      background: #19493e;
+      color: white;
+      cursor: pointer;
+      margin: 4px;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      height: 255px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #fff;
+      padding: 20px;
+    }
+    small {
+      letter-spacing: 2px;
+    }
+    #status {
+      color: #873c22;
+    }
+  </style>
+  <small>RE:YOU &nbsp; / &nbsp; CARE</small>
+  <h1>Review drafts</h1>
+  <p>
+    Check the current conversation and records in Commslayer before using any
+    text. Nothing here sends a message or changes an order.
+  </p>
+  <input
+    id="key"
+    type="password"
+    placeholder="Review access key"
+    autocomplete="off"
+  /><button id="refresh">Load queue</button>
+  <p id="status" role="status"></p>
+  <div id="jobs"></div>
+  <section hidden id="detail">
+    <h2 id="heading"></h2>
+    <textarea id="reply" aria-label="Proposed reply"></textarea>
+    <p>
+      Save a review outcome locally. Remove personal details from revisions.
+    </p>
+    <div id="actions"></div>
+    <pre id="notes"></pre>
+  </section>
+  <script src="/review.js"></script>
+</html>

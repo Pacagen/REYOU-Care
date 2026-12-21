@@ -1,0 +1,6 @@
+.env*
+*.sqlite*
+*.stop
+node_modules/
+matches.json
+*.zip

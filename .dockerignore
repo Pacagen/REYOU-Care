@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!policy.ts
+!service.ts
+!commerce.ts
+!evaluate.ts
+!test.ts
+!review.js
+!review.html
+!cases.tsv
+!smoke.mjs

@@ -1,0 +1,36 @@
+6971	price	co	Budget objection after an order cancellation request	Validate cost like Lan. Keep any exception internal.
+6977	complex	orf	Unrecognized plan, reports stopping in app, asks about shipment and refund or return	Prioritize shipping and return branches over Lan’s reason question.
+6978	renewal	cs	Denies reordering and wants plan canceled	Address unexpected renewal before retention.
+7006	delay	o	Wants to finish first bottle and explicitly requests no shipment	Keep Lan’s empathy. Check shipment urgently without a quantity question.
+6975	accidental	s	Intended a one-time purchase	Recognize one-time intent. Avoid inferring consent.
+6976	excess	cs	Uses less than a monthly supply and asks to cancel	Skip Lan’s alternate cadence until requested.
+5829	complex	m	Health history and shedding	Acknowledge carefully without medical explanation.
+2638	complex	f	Refund follow-up after waiting	Verify transaction before mirroring Lan’s reassurance.
+5884	complex	f	Shipment notice after prior cancellation discussion	Check fulfillment separately from refund.
+199	repeated	cs	Repeats immediate stop request	Match Adelaide’s directness without confirming an action.
+4038	results	f	No visible benefit and discusses return fee	Keep Adelaide’s empathy. Avoid clinical mechanisms.
+5761	complex	fr	Multiple unanswered return requests and surprise shipment	Escalate without assuming a phone resolution.
+3696	complex	f	Agrees to refund less shipping	Acknowledge discussion without assuming processing.
+4111	complex	f	Refund not seen	Check transaction before quoting amounts.
+4393	repeated	cs	Emphatic stop all further deliveries	No save attempt.
+3887	simple	cs	Does not want any more product in subscription thread	Check scope.
+3372	simple	cs	Short direct subscription stop	No completion claim.
+3022	repeated	co	Prior shipment cancellation and lack of benefit	Check cutoff now.
+2819	simple	cs	Stop recurring orders and subscriptions	Separate existing order.
+1341	complex		Asks whether self-cancellation worked	Check plan state.
+6213	order	co	Cancel specified order	Avoid changing plan scope.
+4442	complex	c	Bare cancellation and number	Verify identifier type.
+2991	simple	cs	Asks whether email is sufficient	No extra gate.
+1696	simple	cs	Self-service cancellation failed	Do not redirect.
+3735	simple	cs	How to cancel subscription	Prefer direct help.
+3376	simple	cs	No more recurring orders	No save attempt.
+3464	renewal	s	Second bottle unexpected and conditional stop	Verify plan existence.
+2858	simple	cs	Cancel plan using supplied details	Omit address.
+2530	order	co	Dislikes product and wants next order stopped	Check next order separately.
+1971	simple	cs	Polite subscription stop	No question.
+609	accidental	cs	One-time intent and no autoship	No unsupported opt-in claim.
+4670	excess		Many bottles remaining	Acknowledge surplus.
+4499	renewal	rf	Charge after perceived cancellation and reversal request	Escalate without refund ETA.
+4189	simple	cs	Brief plan cancellation	No retention.
+2211	simple	cs	Explicit stop request	No status inference.
+5143	simple	cs	Two-line subscription stop	Ignore quoted notification.

@@ -1,0 +1,60 @@
+
+> reyou-care@1.0.0 test
+> node --test test.ts
+
+(node:28683) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ C-6971 (1.966208ms)
+✔ C-6977 (0.13425ms)
+✔ C-6978 (0.061625ms)
+✔ C-7006 (0.060333ms)
+✔ C-6975 (0.059792ms)
+✔ C-6976 (0.048791ms)
+✔ C-5829 (0.056ms)
+✔ C-2638 (0.049709ms)
+✔ C-5884 (0.054041ms)
+✔ C-199 (0.103708ms)
+✔ C-4038 (0.051792ms)
+✔ C-5761 (0.053958ms)
+✔ C-3696 (0.041667ms)
+✔ C-4111 (0.026083ms)
+✔ C-4393 (0.026542ms)
+✔ C-3887 (0.025292ms)
+✔ C-3372 (0.023334ms)
+✔ C-3022 (0.023958ms)
+✔ C-2819 (0.023125ms)
+✔ C-1341 (0.022916ms)
+✔ C-6213 (0.023459ms)
+✔ C-4442 (0.02475ms)
+✔ C-2991 (0.023417ms)
+✔ C-1696 (0.034625ms)
+✔ C-3735 (0.021625ms)
+✔ C-3376 (0.020709ms)
+✔ C-3464 (0.039708ms)
+✔ C-2858 (0.03875ms)
+✔ C-2530 (0.026458ms)
+✔ C-1971 (0.023667ms)
+✔ C-609 (0.0245ms)
+✔ C-4670 (0.027958ms)
+✔ C-4499 (0.027208ms)
+✔ C-4189 (0.0225ms)
+✔ C-2211 (0.026041ms)
+✔ C-5143 (0.041125ms)
+✔ signature, bytes and replay (0.373ms)
+✔ dedupe, isolation, loops (4.706125ms)
+✔ draft, AI, later messages and identity (0.812625ms)
+✔ stale (0.245209ms)
+✔ dry (0.152292ms)
+✔ kill (0.116542ms)
+✔ exploration only (0.080834ms)
+✔ official Responses SDK parses strict plan using mock transport (9.306208ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.295333
+dry HTTP passed
+review HTTP passed
